@@ -37,7 +37,9 @@ func GenerateInvitationQRCodeBase64(url string) (string, error) {
 		return "", err
 	}
 	code.DisableBorder = false
-	img, err := code.PNG(360)
+	// Render each module at an integer pixel scale to avoid uneven sampling
+	// at fixed image dimensions. The quiet zone remains part of the PNG.
+	img, err := code.PNG(-8)
 	if err != nil {
 		return "", err
 	}
