@@ -3,6 +3,11 @@ on:
   push:
     branches: [qa/browser-e2e]
   workflow_dispatch:
+    inputs:
+      controlled_restart:
+        description: Wait for a separately authorized and monitored Railway restart
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       TRUST_E2E_ORIGIN: https://trusthandshake-production.up.railway.app
@@ -26,6 +31,7 @@ jobs:
       - name: Desktop and emulated mobile browser verification
         run: python qa/browser_e2e.py browser
       - name: Wait for controlled Railway restart
+        if: github.event_name == 'workflow_dispatch' && inputs.controlled_restart
         run: sleep 105
       - name: Verify persisted account and profile from fresh browser session
         run: python qa/browser_e2e.py persistence

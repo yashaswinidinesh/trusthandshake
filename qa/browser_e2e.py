@@ -198,7 +198,7 @@ def check_persistence():
             heading(page,"Your networking workspace")
             nav(page,"profile")
             expect(page.locator("#p-name")).to_have_value(state["marker"],timeout=20_000)
-            print("PASS: fresh login and exact synthetic SQLite profile survived the controlled Railway restart",flush=True)
+            print("PASS: fresh login and exact synthetic SQLite profile verified; restart evidence must be checked separately",flush=True)
             require(api(page,"profile",{"name":"Retired synthetic browser test account"}).status==200,"retirement save failed")
             page.get_by_role("button", name="Sign out", exact=True).click()
             heading(page,"Welcome back")
