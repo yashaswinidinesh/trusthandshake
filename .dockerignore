@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+/data/
+*.pem
+*.key
