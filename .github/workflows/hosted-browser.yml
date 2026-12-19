@@ -31,8 +31,10 @@ jobs:
       - name: Desktop and emulated mobile browser verification
         run: python qa/browser_e2e.py browser
       - name: Wait for controlled Railway restart
-        if: github.event_name == 'workflow_dispatch' && inputs.controlled_restart
-        run: sleep 105
+        if: (github.event_name == 'workflow_dispatch' && inputs.controlled_restart) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[restart-test]'))
+        run: |
+          echo "Persistence marker saved; awaiting separately authorized restart."
+          sleep 105
       - name: Verify persisted account and profile from fresh browser session
         run: python qa/browser_e2e.py persistence
       - name: Remove ephemeral synthetic credentials

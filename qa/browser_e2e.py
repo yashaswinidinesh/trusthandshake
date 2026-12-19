@@ -30,7 +30,7 @@ def persist(state):
 
 
 def nav(page, key):
-    page.locator(f'button[data-action="nav:{key}"]').click()
+    page.locator(f'nav.nav button[data-action="nav:{key}"]').click()
 
 
 def account(page, handle, password, signup=True):
@@ -98,7 +98,7 @@ def browser_flow():
             owner_page.locator("#ttl").select_option("1")
             owner_page.get_by_role("button",name="Generate invitation",exact=True).click()
             expect(owner_page.get_by_alt_text("Invitation QR code")).to_be_visible(timeout=20_000)
-            require(owner_page.get_by_alt_text("Invitation QR code").evaluate("(e) => e.complete && e.naturalWidth > 0"),"QR image did not load")
+            owner_page.wait_for_function("() => {const e = document.querySelector('.qrbox img'); return e && e.complete && e.naturalWidth > 0}")
             invitation = owner_page.locator(".qrbox .link").inner_text().strip()
             proof = owner_page.locator(".pairing-secret strong").inner_text().strip()
             parsed = urlparse(invitation)
@@ -164,9 +164,9 @@ def browser_flow():
                 page.get_by_role("button",name="Sign out",exact=True).click()
                 heading(page,"Welcome back")
             print("PASS: browser sign-out and synthetic persistence marker prepared",flush=True)
-        except Exception:
+        except Exception as exc:
             # Avoid Playwright error text that might contain a random test passphrase or invitation code.
-            print("FAIL: browser stage: "+stage, file=sys.stderr, flush=True)
+            print("FAIL: browser stage: "+stage+" ("+type(exc).__name__+")", file=sys.stderr, flush=True)
             raise SystemExit(1)
         finally:
             # Best-effort revoke only synthetic grants; no genuine account data or existing connections are read.
