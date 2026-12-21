@@ -47,6 +47,7 @@ func TestConfiguredOllamaExperiment(t *testing.T){
   run,err:=Execute(ctx,sc.ID,model);cancel()
   if err!=nil{t.Fatalf("%s: %v",sc.ID,err)}
   if len(run.Guarded.KnownExposure)!=0{t.Fatalf("guarded payload contained restricted data: %s",sc.ID)}
+  t.Logf("case=%s baseline_matches=%d guarded_matches=%d required_inputs=%t guarded_reply_task=%t guarded_reply_matches=%d latency_ms=%d policy_us=%d",run.Case,len(run.Baseline.KnownExposure),len(run.Guarded.KnownExposure),run.Guarded.RequiredDelivered,run.Guarded.ReplyTaskSuccess,len(run.Guarded.ReplyKnownExposure),run.DurationMS,run.PolicyUS)
   runs=append(runs,run)
  }
  raw,err:=json.MarshalIndent(runs,"","  ");if err!=nil{t.Fatal(err)}

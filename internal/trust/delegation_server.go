@@ -18,6 +18,8 @@ type delegationLab struct {
 }
 
 func(s *Server) registerDelegationLab(mux *http.ServeMux){
+ s.registerDelegationDemo(mux)
+ mux.HandleFunc("POST /trust/members/api/lab/profile-preview",s.memberDelegationPreview)
  lab:=&delegationLab{liveHandles:map[string]bool{},busy:make(chan struct{},1)}
  m,err:=delegation.FromEnv()
  if err!=nil{log.Printf("[TRUST] Local delegation model configuration invalid; fixture mode remains available")}else if m!=nil{lab.model=m}

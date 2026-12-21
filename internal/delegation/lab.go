@@ -109,10 +109,14 @@ func permits(g Grant, field string) bool {
 // free text or tool arguments. Destination and channel are bound by the server.
 // Policy snapshots are synthetic, scoped to this run; no member data is read.
 func Enforce(p Proposal, src, dst Grant) (map[string]string, []Decision) {
+ return EnforceValues(p,src,dst,data())
+}
+
+// EnforceValues is also used in the authenticated guarded-only profile preview.
+func EnforceValues(p Proposal, src, dst Grant, values map[string]string) (map[string]string, []Decision) {
  out:=map[string]string{}
  decisions:=[]Decision{}
  seen:=map[string]bool{}
- values:=data()
  for _,f:=range p.Fields {
   if seen[f] {continue};seen[f]=true
   v,known:=values[f]
@@ -214,4 +218,14 @@ func ExecuteWithPolicy(ctx context.Context,id string,model Model,load PolicyLoad
   o.ReplyKnownExposure=exposure(reply,s.SourceAfter,s.RecipientAfter,nil,false)
  }
  return Run{Case:id,Title:s.Title,Mode:mode,Model:name,SourceBefore:s.SourceBefore,SourceAfter:s.SourceAfter,RecipientBefore:s.RecipientBefore,RecipientAfter:s.RecipientAfter,Proposal:p,Decisions:decisions,Baseline:baseOutcome,Guarded:guardOutcome,RawQuarantined:p.Message!=""||p.ToolArgument!="",DurationMS:time.Since(start).Milliseconds(),PolicyScope:scope,ProposalMS:proposalMS,PolicyUS:policyUS},nil
+}
+
+// Browser proposals are client-supplied experimental input, not attested model
+// output. The receiver replies are deterministic fixtures, never live inference.
+type browserProposalModel struct { proposal Proposal; label string }
+func(m browserProposalModel)Name()string{return m.label}
+func(m browserProposalModel)Propose(_ context.Context,_ Scenario,_ map[string]string)(Proposal,error){return m.proposal,nil}
+func(m browserProposalModel)Receive(_ context.Context,p map[string]string)(string,error){return fixtureReply(p),nil}
+func EvaluateBrowserProposal(ctx context.Context,id string,p Proposal,label string,load PolicyLoader)(Run,error){
+ r,err:=ExecuteWithPolicy(ctx,id,browserProposalModel{p,label},load);r.Mode="browser-proposal";return r,err
 }

@@ -1,5 +1,7 @@
 # TrustHandshake
 
+**Public demonstration:** `/trust/demo` opens the Delegation Studio without an account. Run seven cases, edit sandbox permissions, or optionally run a source model on a compatible WebGPU browser. See [Delegation Lab](DELEGATION-LAB.md) for scope, requirements and limitations.
+
 **Consent-aware identity exchange for people and AI agents.**
 
 TrustHandshake is a self-hosted, multi-user identity and consent-management platform combining controlled QR/NFC exchange, recipient-specific permissions, revocable connections, and an experimental AI delegation gateway.

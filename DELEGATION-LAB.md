@@ -59,3 +59,11 @@ TRUST_LAB_REPORT=ollama-results.json go test -v -timeout 25m ./internal/delegati
 ```
 
 The optional manual CI job uses a public local model image and downloads model weights on the runner. Confirm available free CI quota first. Record model/runtime version and digest before comparing results. No paid API call is involved. The job must not be represented as successful before it actually completes. The local adapter HTTP-double tests do not constitute inference.
+
+## Public demo and zero-extra-service model mode
+
+Visit `/trust/demo` directly: no account or setup is required. Run seven deterministic scenarios or use editable, browser-session-only sandbox grants to reduce permissions and revoke access. The public API accepts bounded synthetic proposals only; it never queries member data or invokes tools. Recorded Ollama CI measurements are separate from the instant regression results.
+
+The optional Browser AI mode downloads a pinned WebLLM runtime and a supported Qwen or Llama model to a WebGPU-capable browser. The visitor's own GPU generates the **source proposal**; the Go gateway compares it against the selected grants, with deterministic recipient replies. Browser claims are not server-attested; WebGPU availability and weight downloads are device-dependent. This does not deploy a paid inference service, and an unsupported browser can always use the instant fixtures. Do not use private profile data in this mode. The same-server Ollama adapter remains available when an operator supplies a local model and explicitly authorizes a member account.
+
+The authenticated Lab's Actual member grants mode shows an inline permission reduction editor after two independently claimed connections exist. The owner may explicitly preview actual saved profile fields authorized by both current grants. This is a guarded-only owner preview, not disclosure to a recipient or AI; it is excluded from experiment exports, and no unprotected real-profile baseline is performed.
