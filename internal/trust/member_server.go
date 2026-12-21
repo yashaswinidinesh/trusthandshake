@@ -45,6 +45,7 @@ func (s *Server) registerMembers(mux *http.ServeMux){
     mux.HandleFunc("GET /trust/members/join/{token}",entry)
     mux.HandleFunc("GET /trust/members/tap/{tag}",entry)
     s.registerMemberTags(mux)
+    s.registerDelegationLab(mux)
     mux.HandleFunc("GET /trust/members/assets/members.js",func(w http.ResponseWriter,r *http.Request){serveAsset(w,"members.js","text/javascript; charset=utf-8")})
     mux.HandleFunc("POST /trust/members/api/signup",s.memberSignup)
     mux.HandleFunc("POST /trust/members/api/login",s.memberLogin)
